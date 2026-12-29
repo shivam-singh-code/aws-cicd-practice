@@ -1,0 +1,21 @@
+
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Starting website deployment..."
+
+  build:
+    commands:
+      - echo "Preparing static website files..."
+      - ls -la
+
+  post_build:
+    commands:
+      - echo "Deploying website to S3..."
+      - aws s3 sync . s3://practice-cicd-s3/ --delete --exclude "buildspec.yml" --exclude ".git/*"
+
+artifacts:
+  files:
+    - '**/*'
